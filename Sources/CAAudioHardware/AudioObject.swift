@@ -596,7 +596,7 @@ extension AudioObjectSelector where T == AudioObject {
 
 extension AudioObjectSelector: CustomStringConvertible {
 	public var description: String {
-		return "\(type(of: T.self)): ''\(String(fourCC: rawValue))''"
+		return "\(type(of: T.self)): '\(String(fourCC: rawValue))'"
 	}
 }
 
