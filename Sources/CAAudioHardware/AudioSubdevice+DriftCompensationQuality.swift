@@ -72,10 +72,10 @@ extension AudioSubdevice.DriftCompensationQuality: CustomDebugStringConvertible 
 			case kAudioSubDeviceDriftCompensationMediumQuality: 		return "Medium"
 			case kAudioSubDeviceDriftCompensationHighQuality:			return "High"
 			case kAudioSubDeviceDriftCompensationMaxQuality:			return "Maximum"
-			default:													return "0x\(rawValue.hexString)"
+			default:													return "0x\(String(rawValue, radix: 16))"
 			}
 		} else {
-			return "0x\(rawValue.hexString)"
+			return "0x\(String(rawValue, radix: 16))"
 		}
 	}
 }

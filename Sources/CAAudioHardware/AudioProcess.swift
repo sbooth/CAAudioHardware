@@ -87,7 +87,7 @@ public class AudioProcess: AudioObject, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString), pid \(try pid), \(try isRunning ? "running" : "not running")>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), pid \(try pid), \(try isRunning ? "running" : "not running")>"
 		} catch {
 			return super.debugDescription
 		}

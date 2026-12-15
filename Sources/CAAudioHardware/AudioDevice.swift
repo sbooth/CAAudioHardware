@@ -1190,7 +1190,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString) \"\(try name)\">"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)) \"\(try name)\">"
 		} catch {
 			return super.debugDescription
 		}

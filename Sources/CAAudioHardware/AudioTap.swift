@@ -96,7 +96,7 @@ public class AudioTap: AudioObject, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString) \(try uid)>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)) \(try uid)>"
 		} catch {
 			return super.debugDescription
 		}

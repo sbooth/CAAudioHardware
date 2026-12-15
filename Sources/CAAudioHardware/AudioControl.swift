@@ -33,7 +33,7 @@ public class AudioControl: AudioObject, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString), (\(try scope), \(try element))>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), (\(try scope), \(try element))>"
 		} catch {
 			return super.debugDescription
 		}

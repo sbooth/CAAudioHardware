@@ -51,7 +51,7 @@ public final class PropertyObservation: Hashable, @unchecked Sendable {
 		let result = AudioObjectAddPropertyListenerBlock(objectID, &address, queue, block)
 		guard result == kAudioHardwareNoError else {
 			os_log(.error, log: audioObjectLog, "AudioObjectAddPropertyListenerBlock (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, UInt32(result).fourCC)
-			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(objectID.hexString) could not be added.", comment: "")]
+			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(String(objectID, radix: 16)) could not be added.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}
 
@@ -66,7 +66,7 @@ public final class PropertyObservation: Hashable, @unchecked Sendable {
 	/// - parameter handler: A closure to invoke when `property` changes
 	/// - throws: An error if the property listener could not be registered
 	public convenience init(objectID: AudioObjectID, property: PropertyAddress, perform handler: @escaping AudioObject.PropertyChangeNotificationBlock) throws {
-		let queue = DispatchQueue(label: "CAAudioHardware.PropertyListener (0x\(objectID.hexString), \(property.selector))")
+		let queue = DispatchQueue(label: "CAAudioHardware.PropertyListener (0x\(String(objectID, radix: 16)), \(property.selector))")
 		try self.init(objectID: objectID, property: property, queue: queue, perform: handler)
 	}
 
@@ -101,7 +101,7 @@ public final class PropertyObservation: Hashable, @unchecked Sendable {
 			// The listener may still be registered, so allow a later call to retry
 			isRegistered.withLockUnchecked { $0 = true }
 			os_log(.error, log: audioObjectLog, "AudioObjectRemovePropertyListenerBlock (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, UInt32(result).fourCC)
-			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(objectID.hexString) could not be removed.", comment: "")]
+			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(String(objectID, radix: 16)) could not be removed.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}
 	}
