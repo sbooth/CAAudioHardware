@@ -16,11 +16,11 @@ extension String {
 	///
 	/// - Returns: A four-character ASCII string, or `nil` if any byte is not printable ASCII.
 	init?(printableFourCC value: UInt32) {
-		let bytes: [UInt8] = [
-			UInt8(value >> 24),
-			UInt8((value >> 16) & 0xff),
-			UInt8((value >> 8) & 0xff),
-			UInt8(value & 0xff)
+		let bytes = [
+			UInt8(truncatingIfNeeded: value >> 24),
+			UInt8(truncatingIfNeeded: value >> 16),
+			UInt8(truncatingIfNeeded: value >> 8),
+			UInt8(truncatingIfNeeded: value),
 		]
 		guard bytes.allSatisfy({ (0x20...0x7e).contains($0) }) else {
 			return nil
@@ -37,11 +37,11 @@ extension String {
 	///
 	/// - Returns: A four-character string.
 	init(fourCC value: UInt32) {
-		let bytes: [UInt8] = [
-			UInt8(value >> 24),
-			UInt8((value >> 16) & 0xff),
-			UInt8((value >> 8) & 0xff),
-			UInt8(value & 0xff)
+		let bytes = [
+			UInt8(truncatingIfNeeded: value >> 24),
+			UInt8(truncatingIfNeeded: value >> 16),
+			UInt8(truncatingIfNeeded: value >> 8),
+			UInt8(truncatingIfNeeded: value),
 		]
 		self = String(String.UnicodeScalarView(bytes.map { Unicode.Scalar($0) }))
 	}
