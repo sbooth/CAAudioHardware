@@ -30,11 +30,12 @@ extension String {
 
 	/// Creates a string from a four character code value.
 	///
-	/// The four bytes are interpreted in big-endian order.
+	/// Each byte becomes the Unicode scalar with the same value, so the result always has four characters
+	/// but may contain control or non-ASCII characters. The four bytes are interpreted in big-endian order.
 	///
 	/// - Parameter value: The four character code value.
 	///
-	/// - Returns: A four-character ASCII string.
+	/// - Returns: A four-character string.
 	init(fourCC value: UInt32) {
 		let bytes: [UInt8] = [
 			UInt8(value >> 24),
