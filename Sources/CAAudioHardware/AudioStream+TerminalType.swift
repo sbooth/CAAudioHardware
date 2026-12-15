@@ -80,7 +80,7 @@ extension AudioStream.TerminalType: CustomDebugStringConvertible {
 		case kAudioStreamTerminalTypeTTY:						return "TTY"
 		case kAudioStreamTerminalTypeHDMI:						return "HDMI"
 		case kAudioStreamTerminalTypeDisplayPort:				return "DisplayPort"
-		default: 												return "'\(rawValue.fourCC)'"
+		default: 												return "'\(String(fourCC: rawValue))'"
 		}
 	}
 }

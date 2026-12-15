@@ -50,7 +50,7 @@ public class SelectorControl: AudioControl, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), (\(try scope), \(try element)), [\(try currentItem.map({ "'\($0.fourCC)'" }).joined(separator: ", "))]>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), (\(try scope), \(try element)), [\(try currentItem.map({ "'\(String(fourCC: $0))'" }).joined(separator: ", "))]>"
 		} catch {
 			return super.debugDescription
 		}

@@ -96,7 +96,7 @@ extension AudioDevice.TransportType: CustomDebugStringConvertible {
 		case 0x6363776c /* 'ccwl' */: 					return "Continuity Capture Wireless"
 			// kAudioDeviceTransportTypeContinuityCapture
 		case 0x63636170 /* 'ccap' */: 					return "Continuity Capture"
-		default:										return "'\(rawValue.fourCC)'"
+		default:										return "'\(String(fourCC: rawValue))'"
 		}
 	}
 }

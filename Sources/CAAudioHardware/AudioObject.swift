@@ -48,7 +48,7 @@ public class AudioObject: Equatable, Hashable, @unchecked Sendable, CustomDebugS
 		var settable: DarwinBoolean = false
 		let result = AudioObjectIsPropertySettable(objectID, &address, &settable)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioObjectIsPropertySettable (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, UInt32(result).fourCC)
+			os_log(.error, log: audioObjectLog, "AudioObjectIsPropertySettable (0x%x, %{public}@) failed: %{public}@", objectID, property.description, String(osStatus: result))
 			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("Mutability information for the property \(property.selector) in scope \(property.scope) on audio object 0x\(String(objectID, radix: 16)) could not be retrieved.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}
@@ -458,11 +458,11 @@ extension AudioObject {
 		// Not every object provides a base class (audio plug-ins, for example), so failing to read it is not an error
 		let baseClass = try? AudioObject.getBaseClass(objectID)
 		if let baseClass, let object = makeAudioObject(objectID, ofClass: baseClass) {
-			os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' for audio object 0x%{public}@; using base class '%{public}@'", objectClass.fourCC, String(objectID, radix: 16), baseClass.fourCC)
+			os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' for audio object 0x%{public}@; using base class '%{public}@'", String(fourCC: objectClass), String(objectID, radix: 16), String(fourCC: baseClass))
 			return object
 		}
 
-		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class %{public}@) for audio object 0x%{public}@", objectClass.fourCC, baseClass.map { "'\($0.fourCC)'" } ?? "unavailable", String(objectID, radix: 16))
+		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class '%{public}@') for audio object 0x%{public}@", String(fourCC: objectClass), baseClass.map { "'\(String(fourCC: $0))'" } ?? "unavailable", String(objectID, radix: 16))
 		return AudioObject(objectID)
 	}
 }
@@ -596,7 +596,7 @@ extension AudioObjectSelector where T == AudioObject {
 
 extension AudioObjectSelector: CustomStringConvertible {
 	public var description: String {
-		return "\(type(of: T.self)): '\(rawValue.fourCC)'"
+		return "\(type(of: T.self)): ''\(String(fourCC: rawValue))''"
 	}
 }
 
