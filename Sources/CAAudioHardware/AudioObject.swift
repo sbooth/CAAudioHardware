@@ -462,7 +462,7 @@ extension AudioObject {
 			return object
 		}
 
-		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class '%{public}@') for audio object 0x%{public}@", String(fourCC: objectClass), baseClass.map { "'\(String(fourCC: $0))'" } ?? "unavailable", String(objectID, radix: 16))
+		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class %{public}@) for audio object 0x%{public}@", String(fourCC: objectClass), baseClass.map { "'\(String(fourCC: $0))'" } ?? "unavailable", String(objectID, radix: 16))
 		return AudioObject(objectID)
 	}
 }
