@@ -18,6 +18,7 @@ final class CAAudioHardwareTests: XCTestCase {
 		XCTAssertEqual(String(osStatus: OSStatus.min), String(OSStatus.min))
 		XCTAssertEqual(String(osStatus: 1), "0x1")
 		XCTAssertEqual(String(osStatus: 0x10000003), "0x10000003")
+		XCTAssertEqual(String(osStatus: 0x7F616161), "0x7F616161")
 	}
 
 	func testObject() {
