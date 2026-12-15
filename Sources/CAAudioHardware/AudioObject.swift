@@ -49,7 +49,7 @@ public class AudioObject: Equatable, Hashable, @unchecked Sendable, CustomDebugS
 		let result = AudioObjectIsPropertySettable(objectID, &address, &settable)
 		guard result == kAudioHardwareNoError else {
 			os_log(.error, log: audioObjectLog, "AudioObjectIsPropertySettable (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, UInt32(result).fourCC)
-			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("Mutability information for the property \(property.selector) in scope \(property.scope) on audio object 0x\(objectID.hexString) could not be retrieved.", comment: "")]
+			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("Mutability information for the property \(property.selector) in scope \(property.scope) on audio object 0x\(String(objectID, radix: 16)) could not be retrieved.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}
 
@@ -149,7 +149,7 @@ public class AudioObject: Equatable, Hashable, @unchecked Sendable, CustomDebugS
 		}
 		do {
 			// All reads happen on one serial queue so values are yielded in order
-			let queue = DispatchQueue(label: "CAAudioHardware.AudioObject.values (0x\(objectID.hexString), \(property.selector))")
+			let queue = DispatchQueue(label: "CAAudioHardware.AudioObject.values (0x\(String(objectID, radix: 16)), \(property.selector))")
 			let observation = try PropertyObservation(objectID: objectID, property: property, queue: queue) { _ in
 				yieldCurrentValue()
 			}
@@ -400,7 +400,7 @@ public class AudioObject: Equatable, Hashable, @unchecked Sendable, CustomDebugS
 
 	// A textual representation of this instance, suitable for debugging.
 	public var debugDescription: String {
-		return "<\(type(of: self)): 0x\(objectID.hexString)>"
+		return "<\(type(of: self)): 0x\(String(objectID, radix: 16))>"
 	}
 }
 
@@ -458,11 +458,11 @@ extension AudioObject {
 		// Not every object provides a base class (audio plug-ins, for example), so failing to read it is not an error
 		let baseClass = try? AudioObject.getBaseClass(objectID)
 		if let baseClass, let object = makeAudioObject(objectID, ofClass: baseClass) {
-			os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' for audio object 0x%{public}@; using base class '%{public}@'", objectClass.fourCC, objectID.hexString, baseClass.fourCC)
+			os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' for audio object 0x%{public}@; using base class '%{public}@'", objectClass.fourCC, String(objectID, radix: 16), baseClass.fourCC)
 			return object
 		}
 
-		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class %{public}@) for audio object 0x%{public}@", objectClass.fourCC, baseClass.map { "'\($0.fourCC)'" } ?? "unavailable", objectID.hexString)
+		os_log(.debug, log: audioObjectLog, "Unknown audio object class '%{public}@' (base class %{public}@) for audio object 0x%{public}@", objectClass.fourCC, baseClass.map { "'\($0.fourCC)'" } ?? "unavailable", String(objectID, radix: 16))
 		return AudioObject(objectID)
 	}
 }
@@ -683,6 +683,6 @@ func makeAudioObject<T: AudioObject>(_ objectID: AudioObjectID, fallback: (Audio
 		return object
 	}
 
-	os_log(.debug, log: audioObjectLog, "Audio object 0x%{public}@ (%{public}@) is not %{public}@", objectID.hexString, String(describing: type(of: object)), String(describing: T.self))
+	os_log(.debug, log: audioObjectLog, "Audio object 0x%{public}@ (%{public}@) is not %{public}@", String(objectID, radix: 16), String(describing: type(of: object)), String(describing: T.self))
 	return fallback(objectID)
 }

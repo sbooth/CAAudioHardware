@@ -28,7 +28,7 @@ public class BooleanControl: AudioControl, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString), (\(try scope), \(try element)), \(try value ? "On" : "Off")>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), (\(try scope), \(try element)), \(try value ? "On" : "Off")>"
 		} catch {
 			return super.debugDescription
 		}

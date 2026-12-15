@@ -101,7 +101,7 @@ public class AudioStream: AudioObject, @unchecked Sendable {
 	// A textual representation of this instance, suitable for debugging.
 	public override var debugDescription: String {
 		do {
-			return "<\(type(of: self)): 0x\(objectID.hexString), \(try isActive ? "active" : "inactive"), \(try direction ? "output" : "input"), starting channel = \(try startingChannel), virtual format = \(try virtualFormat.formatDescription), physical format = \(try physicalFormat.formatDescription)>"
+			return "<\(type(of: self)): 0x\(String(objectID, radix: 16)), \(try isActive ? "active" : "inactive"), \(try direction ? "output" : "input"), starting channel = \(try startingChannel), virtual format = \(try virtualFormat.formatDescription), physical format = \(try physicalFormat.formatDescription)>"
 		} catch {
 			return super.debugDescription
 		}
