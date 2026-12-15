@@ -8,7 +8,8 @@
 import CoreFoundation
 
 extension OSStatus {
-	/// Returns the value of `self` as a four character code string if every byte is printable ASCII, and as a decimal string otherwise.
+	/// Returns the value of `self` as a four character code string if every byte is printable ASCII,
+	/// otherwise as a decimal string for negative values or a hexadecimal string for positive values.
 	///
 	/// Core Audio errors are usually four character codes but a status may also be a plain integer,
 	/// such as `kAudio_ParamError` (-50) or a Mach error passed through from the audio server.
