@@ -45,7 +45,7 @@ public class AudioTap: AudioObject, @unchecked Sendable {
 		var objectId = kAudioObjectUnknown
 		let result = AudioHardwareCreateProcessTap(description, &objectId)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioHardwareCreateProcessTap (%{public}@) failed: '%{public}@'", description, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioHardwareCreateProcessTap (%{public}@) failed: %{public}@", description, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 		return AudioTap(objectId)
@@ -59,7 +59,7 @@ public class AudioTap: AudioObject, @unchecked Sendable {
 	public static func destroy(_ tap: AudioTap) throws {
 		let result = AudioHardwareDestroyProcessTap(tap.objectID)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioHardwareDestroyProcessTap (0x%x) failed: '%{public}@'", tap.objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioHardwareDestroyProcessTap (0x%x) failed: %{public}@", tap.objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 	}

@@ -50,7 +50,7 @@ public final class PropertyObservation: Hashable, @unchecked Sendable {
 		var address = property.rawValue
 		let result = AudioObjectAddPropertyListenerBlock(objectID, &address, queue, block)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioObjectAddPropertyListenerBlock (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioObjectAddPropertyListenerBlock (0x%x, %{public}@) failed: %{public}@", objectID, property.description, result.statusString)
 			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(objectID.hexString) could not be added.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}
@@ -100,7 +100,7 @@ public final class PropertyObservation: Hashable, @unchecked Sendable {
 		guard result == kAudioHardwareNoError else {
 			// The listener may still be registered, so allow a later call to retry
 			isRegistered.withLockUnchecked { $0 = true }
-			os_log(.error, log: audioObjectLog, "AudioObjectRemovePropertyListenerBlock (0x%x, %{public}@) failed: '%{public}@'", objectID, property.description, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioObjectRemovePropertyListenerBlock (0x%x, %{public}@) failed: %{public}@", objectID, property.description, result.statusString)
 			let userInfo = [NSLocalizedDescriptionKey: NSLocalizedString("The listener block for the property \(property.selector) on audio object 0x\(objectID.hexString) could not be removed.", comment: "")]
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result), userInfo: userInfo)
 		}

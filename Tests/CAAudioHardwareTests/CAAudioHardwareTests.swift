@@ -11,13 +11,13 @@ import CoreAudio
 
 final class CAAudioHardwareTests: XCTestCase {
 	func testStatusString() {
-		XCTAssertEqual(kAudioHardwareBadObjectError.statusString, "!obj")
-		XCTAssertEqual(kAudioHardwareUnknownPropertyError.statusString, "who?")
+		XCTAssertEqual(kAudioHardwareBadObjectError.statusString, "'!obj'")
+		XCTAssertEqual(kAudioHardwareUnknownPropertyError.statusString, "'who?'")
 		// Negative values must not trap and have no four character code
 		XCTAssertEqual(kAudio_ParamError.statusString, "-50")
 		XCTAssertEqual(MIG_SERVER_DIED.statusString, "-308")
 		XCTAssertEqual(OSStatus.min.statusString, String(OSStatus.min))
-		XCTAssertEqual(OSStatus(1).statusString, "1")
+		XCTAssertEqual(OSStatus(1).statusString, "0x1")
 	}
 
 	func testObject() {

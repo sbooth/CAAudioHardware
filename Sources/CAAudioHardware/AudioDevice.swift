@@ -96,7 +96,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 	public func start(ioProcID: AudioDeviceIOProcID? = nil) throws {
 		let result = AudioDeviceStart(objectID, ioProcID)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceStart (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceStart (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 	}
@@ -111,7 +111,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 		var timestamp = time
 		let result = AudioDeviceStartAtTime(objectID, ioProcID, &timestamp, flags)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceStartAtTime (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceStartAtTime (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 		return timestamp
@@ -122,7 +122,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 	public func stop(ioProcID: AudioDeviceIOProcID? = nil) throws {
 		let result = AudioDeviceStop(objectID, ioProcID)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceStop (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceStop (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 	}
@@ -136,7 +136,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 		timestamp.mFlags = flags
 		let result = AudioDeviceGetCurrentTime(objectID, &timestamp)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceGetCurrentTime (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceGetCurrentTime (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 		return timestamp
@@ -157,7 +157,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 		var timestamp = time
 		let result = AudioDeviceGetNearestStartTime(objectID, &timestamp, flags)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceGetNearestStartTime (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceGetNearestStartTime (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 		return timestamp
@@ -172,7 +172,7 @@ public class AudioDevice: AudioClockDevice, @unchecked Sendable {
 		outTime.mFlags = flags
 		let result = AudioDeviceTranslateTime(objectID, &inTime, &outTime)
 		guard result == kAudioHardwareNoError else {
-			os_log(.error, log: audioObjectLog, "AudioDeviceTranslateTime (0x%x) failed: '%{public}@'", objectID, result.statusString)
+			os_log(.error, log: audioObjectLog, "AudioDeviceTranslateTime (0x%x) failed: %{public}@", objectID, result.statusString)
 			throw NSError(domain: NSOSStatusErrorDomain, code: Int(result))
 		}
 		return outTime
