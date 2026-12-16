@@ -66,7 +66,7 @@ extension PropertyScope: CustomStringConvertible {
 		case kAudioObjectPropertyScopeWildcard:
 			return "wildcard"
 		default:
-			return "'\(rawValue.fourCC)'"
+			return "'\(String(fourCC: rawValue))'"
 		}
 	}
 }

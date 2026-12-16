@@ -31,9 +31,9 @@ extension AudioDevice.HighPassFilterSetting: CustomDebugStringConvertible {
 	// A textual representation of this instance, suitable for debugging.
 	public var debugDescription: String {
 		do {
-			return "<\(type(of: self)): (\(scope), '\(id.fourCC)') \"\(try name)\">"
+			return "<\(type(of: self)): (\(scope), '\(String(fourCC: id))') \"\(try name)\">"
 		} catch {
-			return "<\(type(of: self)): (\(scope), '\(id.fourCC)')>"
+			return "<\(type(of: self)): (\(scope), '\(String(fourCC: id))')>"
 		}
 	}
 }

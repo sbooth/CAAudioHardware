@@ -10,6 +10,17 @@ import CoreAudio
 @testable import CAAudioHardware
 
 final class CAAudioHardwareTests: XCTestCase {
+	func testStatusString() {
+		XCTAssertEqual(String(osStatus: kAudioHardwareBadObjectError), "'!obj'")
+		XCTAssertEqual(String(osStatus: kAudioHardwareUnknownPropertyError), "'who?'")
+		XCTAssertEqual(String(osStatus: kAudio_ParamError), "-50")
+		XCTAssertEqual(String(osStatus: -308/*MIG_SERVER_DIED*/), "-308")
+		XCTAssertEqual(String(osStatus: OSStatus.min), String(OSStatus.min))
+		XCTAssertEqual(String(osStatus: 1), "0x1")
+		XCTAssertEqual(String(osStatus: 0x10000003), "0x10000003")
+		XCTAssertEqual(String(osStatus: 0x7F616161), "0x7F616161")
+	}
+
 	func testObject() {
 		XCTAssertThrowsError(try AudioObject.make(kAudioObjectUnknown)) { error in
 			XCTAssertEqual((error as NSError).code, Int(kAudioHardwareBadObjectError))

@@ -38,9 +38,9 @@ extension SelectorControl.Item: CustomDebugStringConvertible {
 	// A textual representation of this instance, suitable for debugging.
 	public var debugDescription: String {
 		do {
-			return "<\(type(of: self)): '\(id.fourCC)' \"\(try name)\">"
+			return "<\(type(of: self)): '\(String(fourCC: id))' \"\(try name)\">"
 		} catch {
-			return "<\(type(of: self)): '\(id.fourCC)'>"
+			return "<\(type(of: self)): '\(String(fourCC: id))'>"
 		}
 	}
 }
